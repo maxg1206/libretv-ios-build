@@ -1,0 +1,45 @@
+name: LibreTV
+options:
+  bundleIdPrefix: org.libretv
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+  generateEmptyDirectories: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    IPHONEOS_DEPLOYMENT_TARGET: "16.0"
+    # 侧载/CI 构建统一关签名；真正装到手机上时由 Xcode 或 Sideloadly 完成签名
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: ""
+
+targets:
+  LibreTV:
+    type: application
+    platform: iOS
+    sources:
+      - path: LibreTV
+        excludes:
+          - "Web/**"
+          - "Media/**"
+          - "catalog.json"
+          - "Info.plist"
+      - path: LibreTV/Web
+        type: folder
+      - path: LibreTV/Media
+        type: folder
+      - path: LibreTV/catalog.json
+        buildPhase: resources
+    info:
+      path: LibreTV/Info.plist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.libretv.shell
+        PRODUCT_NAME: LibreTV
+        MARKETING_VERSION: "1.7.1"
+        CURRENT_PROJECT_VERSION: "9"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: ""
+        ENABLE_BITCODE: NO
+        SWIFT_OPTIMIZATION_LEVEL: "-O"

@@ -1,0 +1,164 @@
+{
+  "version": "1.0.0",
+  "updatedAt": "2026-11-29",
+  "note": "内置点播源目录。新增/调整片单只改本文件，无需改代码；{{BASE}} 由本地服务在运行期替换为 127.0.0.1 回环地址。所有媒体均为开放版权（CC-BY / 公共测试流），可商用分发。",
+  "sources": [
+    {
+      "key": "builtin-local",
+      "name": "内置片库·离线",
+      "items": [
+        {
+          "id": "b1",
+          "name": "大雄兔 Big Buck Bunny",
+          "type": "动画短片",
+          "year": "2008",
+          "area": "荷兰",
+          "remarks": "CC-BY 3.0 · 随包内置",
+          "intro": "Blender 基金会出品的开放版权动画短片，知识共享署名 3.0 协议授权，可作为内置播放链路的稳定验收集。本条目为 10 秒样片，随安装包离线可用。",
+          "director": "Sacha Goedegebure",
+          "actor": "Blender Foundation",
+          "episodes": [
+            {
+              "name": "正片",
+              "url": "{{BASE}}/media/big_buck_bunny_360p_10s.mp4"
+            }
+          ]
+        },
+        {
+          "id": "b2",
+          "name": "辛特尔 Sintel",
+          "type": "动画短片",
+          "year": "2010",
+          "area": "荷兰",
+          "remarks": "CC-BY 3.0 · 随包内置",
+          "intro": "Blender 基金会第二部开放电影，知识共享署名 3.0 协议授权。本条目为 10 秒样片，用于验证内置媒体在弱网/断网环境下的播放与拖动。",
+          "director": "Colin Levy",
+          "actor": "Blender Foundation",
+          "episodes": [
+            {
+              "name": "正片",
+              "url": "{{BASE}}/media/sintel_360p_10s.mp4"
+            }
+          ]
+        },
+        {
+          "id": "b3",
+          "name": "水母 Jellyfish",
+          "type": "自然纪录",
+          "year": "2015",
+          "area": "开放素材",
+          "remarks": "测试素材 · 随包内置",
+          "intro": "公开视频测试素材（test-videos.co.uk 明确授权可自由使用），用于校验高动态画面下的解码与渲染表现。本条目为 10 秒样片。",
+          "episodes": [
+            {
+              "name": "正片",
+              "url": "{{BASE}}/media/jellyfish_360p_10s.mp4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "open-hls",
+      "name": "开放 HLS 片库",
+      "items": [
+        {
+          "id": "h1",
+          "name": "Apple 示例流 BipBop（4:3 多码率）",
+          "type": "动画短片",
+          "year": "2008",
+          "area": "荷兰",
+          "remarks": "HLS · 多码率 · 长期稳定",
+          "intro": "Apple 官方公开的 HLS 示例流（4:3 版本，多码率自适应），用于验证码率切换与起播。原 Mux 测试流近期在部分网络下分片加载异常，已替换为更稳定的源。",
+          "episodes": [
+            {
+              "name": "正片",
+              "url": "https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_4x3/bipbop_4x3_variant.m3u8"
+            }
+          ]
+        },
+        {
+          "id": "h2",
+          "name": "Apple 示例流 BipBop",
+          "type": "技术演示",
+          "year": "2016",
+          "area": "美国",
+          "remarks": "HLS fMP4 · 公开示例",
+          "intro": "Apple 官方公开的 HLS 示例流（fMP4 封装），长期稳定，用于验证 fMP4 初始化段（EXT-X-MAP）经代理重写后的可用性。",
+          "episodes": [
+            {
+              "name": "正片",
+              "url": "https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/master.m3u8"
+            }
+          ]
+        },
+        {
+          "id": "h3",
+          "name": "Mux 时间轴校准流",
+          "type": "技术演示",
+          "year": "2020",
+          "area": "美国",
+          "remarks": "HLS · 公开测试流",
+          "intro": "Mux 公开的 PTS 偏移测试流，用于验证播放器在时间轴不连续场景下的恢复能力（对应「播放异常自动重试」逻辑）。",
+          "episodes": [
+            {
+              "name": "正片",
+              "url": "https://test-streams.mux.dev/pts_shift/master.m3u8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "open-mp4",
+      "name": "开放 MP4 片库",
+      "items": [
+        {
+          "id": "m1",
+          "name": "Sintel 预告片",
+          "type": "动画短片",
+          "year": "2010",
+          "area": "荷兰",
+          "remarks": "MP4 直链 · CC-BY 3.0",
+          "intro": "W3C 托管的 Sintel 预告片（开放版权），用于验证直链 MP4 的 Range 请求与拖动定位。",
+          "episodes": [
+            {
+              "name": "正片",
+              "url": "https://media.w3.org/2010/05/sintel/trailer.mp4"
+            }
+          ]
+        },
+        {
+          "id": "m2",
+          "name": "Big Buck Bunny 预告片",
+          "type": "动画短片",
+          "year": "2008",
+          "area": "荷兰",
+          "remarks": "MP4 直链 · CC-BY 3.0",
+          "intro": "W3C 托管的 Big Buck Bunny 预告片（开放版权），用于验证大体积 MP4 经代理时的分段加载。",
+          "episodes": [
+            {
+              "name": "正片",
+              "url": "https://media.w3.org/2010/05/bunny/trailer.mp4"
+            }
+          ]
+        },
+        {
+          "id": "m3",
+          "name": "Big Buck Bunny 720p 片段",
+          "type": "动画短片",
+          "year": "2008",
+          "area": "荷兰",
+          "remarks": "MP4 720p · CC-BY 3.0",
+          "intro": "开放视频测试站的 720p 片段，用于验证高码率直链在移动网络下的加载与解码。",
+          "episodes": [
+            {
+              "name": "正片",
+              "url": "https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/720/Big_Buck_Bunny_720_10s_5MB.mp4"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

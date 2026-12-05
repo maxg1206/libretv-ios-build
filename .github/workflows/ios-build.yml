@@ -1,0 +1,66 @@
+name: build-ios-ipa
+
+# 在 GitHub 的 macOS 运行器上编译，产出"未签名 ipa"。
+# 下载后用 Sideloadly / AltStore 以你自己的 Apple ID 签名即可安装（Windows 可用）。
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'ios/**'
+      - '.github/workflows/ios-build.yml'
+
+jobs:
+  build:
+    runs-on: macos-14
+    timeout-minutes: 40
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 环境信息
+        run: |
+          xcodebuild -version
+          swift --version
+
+      - name: 安装 XcodeGen
+        run: brew install xcodegen
+
+      - name: 生成 Xcode 工程
+        working-directory: ios
+        run: xcodegen generate
+
+      - name: 编译（不签名）
+        working-directory: ios
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -project LibreTV.xcodeproj \
+            -scheme LibreTV \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            build \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            ONLY_ACTIVE_ARCH=NO
+
+      - name: 打包未签名 ipa
+        working-directory: ios
+        run: |
+          set -e
+          APP=$(find build/Build/Products/Release-iphoneos -maxdepth 1 -name "*.app" | head -1)
+          echo "app: $APP"
+          mkdir -p out/Payload
+          cp -R "$APP" out/Payload/
+          cd out
+          zip -qry LibreTV-unsigned.ipa Payload
+          ls -lh LibreTV-unsigned.ipa
+          unzip -l LibreTV-unsigned.ipa | head -5
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LibreTV-unsigned-ipa
+          path: ios/out/LibreTV-unsigned.ipa
+          if-no-files-found: error
