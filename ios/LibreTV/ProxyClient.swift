@@ -8,7 +8,7 @@ enum ProxyClient {
 
     private static let desktopUA =
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0 Safari/537.36"
-    private static let minimalUA = "Mozilla/5.0"
+    private static let minimalUserAgent = "Mozilla/5.0"
 
     private static let session: URLSession = {
         let config = URLSessionConfiguration.default
@@ -46,9 +46,9 @@ enum ProxyClient {
         // 2) 回源
         Task {
             do {
-                var (temp, response) = try await download(url: url, range: range, minimalUA: false)
+                var (temp, response) = try await download(url: url, range: range, useMinimalUA: false)
                 if let http = response as? HTTPURLResponse, http.statusCode == 401 || http.statusCode == 403 {
-                    let retry = try await download(url: url, range: range, minimalUA: true)
+                    let retry = try await download(url: url, range: range, useMinimalUA: true)
                     temp = retry.0
                     response = retry.1
                 }
@@ -151,12 +151,12 @@ enum ProxyClient {
 
     // MARK: - 内部
 
-    private static func download(url: URL, range: String?, minimalUA: Bool) async throws -> (URL, URLResponse) {
+    private static func download(url: URL, range: String?, useMinimalUA: Bool) async throws -> (URL, URLResponse) {
         var request = URLRequest(url: url)
         request.httpMethod = "GET"
-        request.setValue(minimalUA ? minimalUA : desktopUA, forHTTPHeaderField: "User-Agent")
+        request.setValue(useMinimalUA ? minimalUserAgent : desktopUA, forHTTPHeaderField: "User-Agent")
         request.setValue("*/*", forHTTPHeaderField: "Accept")
-        if !minimalUA, let referer = refererFor(url) {
+        if !useMinimalUA, let referer = refererFor(url) {
             request.setValue(referer, forHTTPHeaderField: "Referer")
         }
         if let range {
