@@ -31,12 +31,15 @@ targets:
         type: folder
       - path: LibreTV/catalog.json
         buildPhase: resources
-    info:
-      path: LibreTV/Info.plist
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: org.libretv.shell
         PRODUCT_NAME: LibreTV
+        # 用仓库里手写的 Info.plist（ATS / 文件共享 / 状态栏 / 版本号都在里面）。
+        # 不能写 XcodeGen 的 info: 段——那会重新生成一份只含默认键的 plist，
+        # 之前就是这样丢了 ATS 与 UIFileSharingEnabled，装到手机上 http 源全被拦。
+        INFOPLIST_FILE: LibreTV/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
         MARKETING_VERSION: "1.7.1"
         CURRENT_PROJECT_VERSION: "9"
         TARGETED_DEVICE_FAMILY: "1,2"
