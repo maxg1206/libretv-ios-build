@@ -182,7 +182,7 @@ final class HTTPServer {
         if path.hasPrefix("/media/"), let mediaRoot {
             let name = String(path.dropFirst("/media/".count))
             let file = mediaRoot.appendingPathComponent(name)
-            if FileManager.default.fileExists(atPath: file.path) {
+            if isRegularFile(file) {
                 send(conn, ranged(file: file, mime: Self.mimeType(for: file.pathExtension), range: range))
             } else {
                 send(conn, .text(404, "媒体文件不存在"))
@@ -204,20 +204,28 @@ final class HTTPServer {
         for candidate in candidates {
             if candidate.contains("..") { continue }
             let file = webRoot.appendingPathComponent(candidate)
-            if FileManager.default.fileExists(atPath: file.path) {
+            if isRegularFile(file) {
                 send(conn, ranged(file: file, mime: Self.mimeType(for: file.pathExtension), range: range))
                 return
             }
         }
 
         let fallback = webRoot.appendingPathComponent("404.html")
-        if FileManager.default.fileExists(atPath: fallback.path) {
+        if isRegularFile(fallback) {
             var r = ranged(file: fallback, mime: "text/html; charset=utf-8", range: nil)
             r.status = 404
             send(conn, r)
         } else {
             send(conn, .text(404, "页面不存在"))
         }
+    }
+
+    /// 普通文件判定：fileExists 对目录也返回 true，
+    /// 若把目录当文件发送，FileHandle 打开失败 → 空响应 → 页面白屏。
+    private func isRegularFile(_ url: URL) -> Bool {
+        var isDir: ObjCBool = false
+        guard FileManager.default.fileExists(atPath: url.path, isDirectory: &isDir) else { return false }
+        return !isDir.boolValue
     }
 
     /// 支持 Range：视频拖动进度依赖 206 + Content-Range
